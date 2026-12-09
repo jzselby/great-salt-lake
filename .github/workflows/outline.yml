@@ -1,0 +1,43 @@
+name: Update water outline
+
+# Retraces the lake's open water from the newest cloud-free Sentinel-2 pass, four times a year.
+# Normally started by the Cloudflare Worker's cron; the schedule below is a fallback.
+# The script writes nothing if there is no clear pass or the result looks wrong, and the job
+# fails so the problem is visible.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 10 1 2,5,8,11 *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install imaging libraries
+        run: pip install rasterio numpy pillow scipy shapely
+      - name: Trace the water outline
+        run: python lake_satellite.py latest
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/lake.jpg public/data/satellite.json public/data/water.json
+          if git diff --cached --quiet; then
+            echo "No newer clear pass"
+            exit 0
+          fi
+          git commit -m "Water outline $(date -u +%F)"
+          git pull --rebase
+          git push

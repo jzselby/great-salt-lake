@@ -1,0 +1,9 @@
+# Data files may be read by other sites, and should be re-checked on every visit.
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The embed loader is included from other sites' pages.
+/embed.js
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600

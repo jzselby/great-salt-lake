@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed the Great Salt Lake page</title>
+<meta name="description" content="Copy-and-paste code for embedding the State of the Great Salt Lake graphics on another site.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f5f4;--surface:#fff;--ink:#132029;--ink2:#4c5c66;--rule:#d9e0e0;--accent:#0d5f73}
+@media (prefers-color-scheme:dark){:root{--bg:#0e161a;--surface:#162127;--ink:#e7eef0;--ink2:#a5b3ba;--rule:#2b3a41;--accent:#6cc5d8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:34px 16px 60px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem)}
+h2{font-size:1.25rem;margin-top:10px}
+p{margin:0;color:var(--ink2);max-width:66ch}
+a{color:var(--accent)}
+fieldset{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;background:var(--surface)}
+legend{font-weight:600;padding:0 6px}
+label{display:inline-flex;gap:6px;align-items:center;min-height:32px}
+pre{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;overflow-x:auto;font:400 .86rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+button{font:500 .9rem inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;align-self:flex-start}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;padding:4px 8px}
+.preview{border:1px dashed var(--rule);border-radius:10px;padding:10px;background:var(--surface)}
+ul{margin:0;padding-left:20px;color:var(--ink2);display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Embed the Great Salt Lake page</h1>
+  <p>Pick the sections you want, copy the code, and paste it into an HTML block on your site. The embed sizes itself to its content and updates on its own: gauges daily, the water outline four times a year.</p>
+
+  <fieldset id="parts">
+    <legend>Sections</legend>
+    <label><input type="checkbox" id="p-numbers" value="numbers"> Headline numbers</label>
+    <label><input type="checkbox" id="p-map" value="map" checked> Map</label>
+    <label><input type="checkbox" id="p-level" value="level"> Lake level</label>
+    <label><input type="checkbox" id="p-rivers" value="rivers"> River inflows</label>
+    <label><input type="checkbox" id="p-use" value="use"> Upstream use</label>
+    <label><input type="checkbox" id="p-gap" value="gap"> The gap</label>
+    <label><input type="checkbox" id="p-options" value="options"> Options</label>
+    <label><input type="checkbox" id="p-timeline" value="timeline"> What Utah has done</label>
+    <label><input type="checkbox" id="p-stakes" value="stakes"> The stakes</label>
+    <label>Colours <select id="theme"><option value="">Follow the reader's device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </fieldset>
+
+  <h2>Code</h2>
+  <pre id="code" tabindex="0"></pre>
+  <button type="button" id="copy">Copy code</button>
+
+  <h2>Preview</h2>
+  <div class="preview" id="preview"></div>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>No sections ticked embeds the whole page.</li>
+    <li>If your site blocks scripts, use a plain frame instead: <code id="plain"></code> and set the height yourself.</li>
+    <li>Each embed carries a credit line linking back to the full page and its sources. Please keep it.</li>
+    <li>The data files are open to read at <code>/data/gauges.json</code> if you would rather draw your own chart.</li>
+  </ul>
+</main>
+<script>
+(function(){
+  var base=new URL("../",location.href).href, code=document.getElementById("code"), prev=document.getElementById("preview");
+  function build(){
+    var parts=[].slice.call(document.querySelectorAll("#parts input:checked")).map(function(i){return i.value}).join(",");
+    var theme=document.getElementById("theme").value;
+    var div='<div data-great-salt-lake="'+parts+'"'+(theme?' data-theme="'+theme+'"':"")+'></div>';
+    code.textContent=div+'\n<script async src="'+base+'embed.js"><\/script>';
+    var src=base+"?embed="+parts+(theme?"&theme="+theme:"");
+    document.getElementById("plain").textContent='<iframe src="'+src+'" title="State of the Great Salt Lake" style="width:100%;height:900px;border:0"></iframe>';
+    prev.textContent="";
+    var holder=document.createElement("div");holder.setAttribute("data-great-salt-lake",parts);if(theme)holder.setAttribute("data-theme",theme);prev.appendChild(holder);
+    var s=document.createElement("script");s.src=base+"embed.js";prev.appendChild(s);
+  }
+  document.getElementById("parts").addEventListener("change",build);
+  document.getElementById("copy").addEventListener("click",function(e){
+    var b=e.currentTarget;
+    function fallback(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected: press Ctrl or Cmd + C"}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code.textContent).then(function(){b.textContent="Copied"},fallback);else fallback();
+    setTimeout(function(){b.textContent="Copy code"},2500);
+  });
+  build();
+})();
+</script>
+</body>
+</html>
