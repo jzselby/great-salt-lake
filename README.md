@@ -23,7 +23,7 @@ A broken `facts.json` does not take the page down: the gauges, map and charts st
 
 ## Timers
 
-`wrangler.jsonc` sets two Cloudflare cron triggers, and `src/worker.js` maps each to a workflow it starts through the GitHub API. That needs a Worker secret named `GITHUB_TOKEN`: a fine-grained token for this repository only, with "Actions: read and write". Without the secret the workflows' own `schedule` lines still run, but GitHub can start them hours late.
+This Worker is a static site with no script and no timers of its own. The update jobs are started by the scheduler in `jzselby/utah-reservoirs` (`src/worker.js` there), which already does this for the other jzselby.com sites; its GitHub token must include this repository with "Actions: read and write". Each workflow also has its own `schedule` line as a fallback, but GitHub can start those hours late.
 
 ## Embedding
 

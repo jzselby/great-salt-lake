@@ -1,11 +1,16 @@
 name: Update water outline
 
 # Retraces the lake's open water from the newest cloud-free Sentinel-2 pass, four times a year.
-# Normally started by the Cloudflare Worker's cron; the schedule below is a fallback.
+# Normally started by the scheduler in jzselby/utah-reservoirs; the schedule below is a fallback.
 # The script writes nothing if there is no clear pass or the result looks wrong, and the job
 # fails so the problem is visible.
 on:
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: Set by the scheduler in jzselby/utah-reservoirs; no effect on the job
+        required: false
+        default: "false"
   schedule:
     - cron: "47 10 1 2,5,8,11 *"
 

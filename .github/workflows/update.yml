@@ -1,9 +1,14 @@
 name: Update lake gauges
 
-# Refreshes lake levels and river flows from USGS once a day. Normally started by the Cloudflare
-# Worker's cron (src/worker.js); the schedule below is a fallback and can run late.
+# Refreshes lake levels and river flows from USGS once a day. Normally started by the scheduler
+# in jzselby/utah-reservoirs (a Cloudflare cron); the schedule below is a fallback and can run late.
 on:
   workflow_dispatch:
+    inputs:
+      scheduled:
+        description: Set by the scheduler in jzselby/utah-reservoirs; no effect on the job
+        required: false
+        default: "false"
   schedule:
     - cron: "53 2 * * *"
 

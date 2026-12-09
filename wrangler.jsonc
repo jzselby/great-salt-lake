@@ -2,13 +2,7 @@
   // "name" must match the Worker's name in the Cloudflare dashboard.
   "name": "great-salt-lake",
   "compatibility_date": "2026-10-15",
-  // Pages and data are static files in ./public. The script only starts the GitHub update jobs on a timer.
-  "main": "src/worker.js",
-  "assets": { "directory": "./public", "binding": "ASSETS" },
-  // UTC. Gauges once a day (6:23 p.m. Mountain standard time); water outline on the 1st of Feb, May, Aug, Nov.
-  // Each line must also appear in SCHEDULE in src/worker.js.
-  "triggers": { "crons": ["23 1 * * *", "17 9 1 2,5,8,11 *"] },
-  "observability": { "enabled": true },
-  // Keep variables and secrets set in the Cloudflare dashboard across deploys.
-  "keep_vars": true
+  // A static site: every page and data file is served straight from ./public. No script, no timers.
+  // The update jobs are started by the scheduler in jzselby/utah-reservoirs (src/worker.js there).
+  "assets": { "directory": "./public" }
 }
