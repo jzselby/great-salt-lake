@@ -13,6 +13,7 @@ import json
 import os
 import statistics
 import sys
+import time
 import urllib.request
 
 DV = "https://waterservices.usgs.gov/nwis/dv/?format=json&sites={site}&parameterCd={param}&statCd=00003&startDT={start}&endDT={end}"
@@ -39,8 +40,17 @@ FLOWS = {
 def fetch(site, param, start, end):
     url = DV.format(site=site, param=param, start=start, end=end)
     req = urllib.request.Request(url, headers={"User-Agent": "gsl-dashboard/1.0", "Accept-Encoding": "identity"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        d = json.load(r)
+    # USGS sometimes drops a connection mid-download; try a few times before giving up.
+    for attempt in range(1, 5):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                d = json.load(r)
+            break
+        except (OSError, ValueError) as e:      # network errors, timeouts, truncated JSON
+            if attempt == 4:
+                raise
+            print(f"  {site}: {e}; retry {attempt} of 3", file=sys.stderr)
+            time.sleep(15 * attempt)
     out = []
     for ts in d["value"]["timeSeries"]:
         nodata = ts["variable"].get("noDataValue", -999999)
