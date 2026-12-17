@@ -148,15 +148,41 @@ def flow_block(cfg, today):
 
 def main():
     today = dt.date.today().isoformat()
-    out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "levels": {}, "flows": {}}
-    for k, cfg in LEVELS.items():
-        print("level", k, file=sys.stderr)
-        out["levels"][k] = level_block(cfg, today)
-    for k, cfg in FLOWS.items():
-        print("flow", k, file=sys.stderr)
-        out["flows"][k] = flow_block(cfg, today)
     here = os.path.dirname(os.path.abspath(__file__))
     path = os.path.join(here, "public", "data", "gauges.json")
+    try:
+        with open(path) as f:
+            prev = json.load(f)
+    except (OSError, ValueError):
+        prev = {}
+
+    out = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "levels": {}, "flows": {}}
+    fresh, kept, missing = 0, [], []
+    # If USGS refuses one gauge, keep that gauge's last good data so the other gauges still update.
+    # The page shows each gauge's own latest date, so a kept gauge reads as a day or more old.
+    for group, gauges, block in (("levels", LEVELS, level_block), ("flows", FLOWS, flow_block)):
+        for k, cfg in gauges.items():
+            print(group[:-1], k, file=sys.stderr)
+            try:
+                out[group][k] = block(cfg, today)
+                fresh += 1
+            except Exception as e:
+                old = prev.get(group, {}).get(k)
+                if old:
+                    out[group][k] = old
+                    kept.append(f"{k} ({cfg['site']}, last reading {old['latest']['date']})")
+                else:
+                    missing.append(f"{k} ({cfg['site']})")
+                print(f"  {k}: failed: {e}", file=sys.stderr)
+
+    # A GitHub Actions annotation, so a kept gauge shows on the run's summary page.
+    if kept:
+        print("::warning::Kept last good data for " + ", ".join(kept))
+    if missing:
+        sys.exit("No data at all for " + ", ".join(missing) + "; gauges.json left unchanged")
+    if not fresh:
+        sys.exit("Every gauge failed; gauges.json left unchanged")
+
     with open(path, "w") as f:
         json.dump(out, f, separators=(",", ":"))
     print("wrote", path, os.path.getsize(path), "bytes", file=sys.stderr)
