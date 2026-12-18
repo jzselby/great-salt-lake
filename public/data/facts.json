@@ -131,7 +131,7 @@
   },
   "need": {
     "eyebrow": "The gap",
-    "title": "The lake needs about 800,000 more acre-feet every year",
+    "title": "The lake needs about 800,000 more acre-feet a year to reach healthy levels by 2055",
     "target": 800000,
     "targetLabel": "Needed each year",
     "delivered": [
@@ -157,7 +157,7 @@
       }
     ],
     "deliveredLabel": "Water dedicated and delivered to the lake",
-    "note": "Need: Strike Team modeling. Delivered: state accounting; 2025 is preliminary.",
+    "note": "Need: Strike Team modeling to reach the 4,198-foot healthy floor by 2055 (averaging 4,196.9 feet by 2034). Delivered: state accounting; 2025 is preliminary.",
     "source": {
       "label": "Strike Team, January 2026",
       "url": "https://d36oiwf74r1rap.cloudfront.net/wp-content/uploads/2026/03/GSL-Summary-Mar2026.pdf"
@@ -169,18 +169,6 @@
     "target": 800000,
     "rows": [
       {
-        "label": "Lease water from farms",
-        "lo": 200000,
-        "hi": 300000,
-        "text": "200,000 to 300,000",
-        "kind": "estimate",
-        "detail": "Paying irrigators to leave water in the river. 2023 estimate: $150 to $300 per acre-foot. The 2026 Legislature created a state leasing program.",
-        "source": {
-          "label": "Strike Team 2023",
-          "url": "https://d36oiwf74r1rap.cloudfront.net/wp-content/uploads/GSL-Assessment-Feb2023.pdf"
-        }
-      },
-      {
         "label": "Remove phragmites",
         "hi": 300000,
         "text": "up to 300,000, not yet measured",
@@ -189,17 +177,6 @@
         "source": {
           "label": "Commissioner's presentation",
           "url": "https://le.utah.gov/interim/2026/pdf/00000790.pdf"
-        }
-      },
-      {
-        "label": "More efficient irrigation",
-        "hi": 180000,
-        "text": "about 180,000",
-        "kind": "estimate",
-        "detail": "2023 estimate. The state has appropriated $200 million; its own review found water saved in some cases and depletion up in others.",
-        "source": {
-          "label": "2025 optimization report",
-          "url": "https://water.utah.gov/wp-content/uploads/2025/12/2025-Agricultural-Water-Optimization-Report.pdf"
         }
       },
       {
@@ -214,14 +191,25 @@
         }
       },
       {
-        "label": "Water lawns 30% less",
-        "hi": 100000,
-        "text": "more than 100,000",
+        "label": "Lease water from farms",
+        "hi": 132000,
+        "text": "132,000+ (10% of farm use)",
         "kind": "estimate",
-        "detail": "Estimate by Great Salt Lake Commissioner Brian Steed. Outdoor watering is 97% of what homes consume.",
+        "detail": "Paying irrigators to stop watering alfalfa early or fallow fields for a season, about $235 per acre-foot. A 2026 state study modeled a 10% cut in basin farm depletion (132,000 acre-feet; 83,000 in Utah), and wider adoption could save more. The 2026 Legislature created a state leasing program.",
         "source": {
-          "label": "Great Salt Lake Collaborative",
-          "url": "https://www.fox13now.com/news/great-salt-lake-collaborative/its-a-goal-for-the-great-salt-lake-whats-it-going-to-take-to-get-to-4-198"
+          "label": "Ag optimization study, April 2026",
+          "url": "https://water.utah.gov/wp-content/uploads/2026/05/GSL-BIP_AgWaterOptimizationReport_FINAL_2026-04-21.pdf"
+        }
+      },
+      {
+        "label": "More efficient farm irrigation",
+        "hi": 132000,
+        "text": "up to 132,000 (10% of farm use)",
+        "kind": "estimate",
+        "detail": "Low-elevation sprinkler upgrades ($148 to $209 per acre-foot) cut basin farm depletion by up to 2%; reaching 10% (132,000 acre-feet) requires subsurface drip irrigation ($509 to $1,014 per acre-foot). Utah has appropriated $200 million; a 2025 state review found water saved in some projects and depletion up in others.",
+        "source": {
+          "label": "Ag optimization study, April 2026",
+          "url": "https://water.utah.gov/wp-content/uploads/2026/05/GSL-BIP_AgWaterOptimizationReport_FINAL_2026-04-21.pdf"
         }
       },
       {
@@ -236,6 +224,42 @@
         }
       },
       {
+        "label": "Secondary meters and tiered rates",
+        "lo": 10000,
+        "hi": 72000,
+        "text": "10,000 to 72,000",
+        "kind": "estimate",
+        "detail": "Universal secondary water metering paired with allotment-based tiered rates ($100 to $1,410 per acre-foot). Outdoor watering drives 96% of urban water depletion; a combined state priority package with tax-exempt park strips saves 13,300 to 68,800 acre-feet a year.",
+        "source": {
+          "label": "Urban conservation study, Sept. 2025",
+          "url": "https://water.utah.gov/wp-content/uploads/2025/09/MI-Water-Conservation-Opportunities-Report-09_02_2025.pdf"
+        }
+      },
+      {
+        "label": "Replace non-functional lawns",
+        "lo": 46000,
+        "hi": 63000,
+        "text": "46,000 to 63,000",
+        "kind": "estimate",
+        "detail": "Replacing park-strip grass across the basin ($2,650 to $10,250 per acre-foot). Replacing all turfgrass basin-wide could save 183,000 to 219,000 acre-feet a year, though full adoption is considered impractical.",
+        "source": {
+          "label": "Urban conservation study, Sept. 2025",
+          "url": "https://water.utah.gov/wp-content/uploads/2025/09/MI-Water-Conservation-Opportunities-Report-09_02_2025.pdf"
+        }
+      },
+      {
+        "label": "Pump from Newfoundland basin",
+        "lo": 20000,
+        "hi": 50000,
+        "text": "20,000 to 50,000",
+        "kind": "estimate",
+        "detail": "Diverting seasonal water that collects in the Newfoundland Evaporation Basin west of the lake (zero in dry years; over 100,000 in wet years). Preliminary estimate; pumping costs and dust, groundwater and salt-flat impacts still need study.",
+        "source": {
+          "label": "Strike Team, January 2026",
+          "url": "https://d36oiwf74r1rap.cloudfront.net/wp-content/uploads/2026/03/GSL-Summary-Mar2026.pdf"
+        }
+      },
+      {
         "label": "Pacific seawater pipeline",
         "hi": 500000,
         "text": "500,000; judged impractical",
@@ -247,43 +271,7 @@
         }
       }
     ],
-    "note": "Acre-feet a year. Estimates overlap and can't be added."
-  },
-  "timeline": {
-    "eyebrow": "Response so far",
-    "title": "What Utah has done",
-    "items": [
-      {
-        "when": "2022",
-        "title": "Water can legally stay in the lake",
-        "body": "HB 33, plus a $40 million water trust."
-      },
-      {
-        "when": "2023",
-        "title": "Commissioner's office created",
-        "body": "$200 million for farm water efficiency."
-      },
-      {
-        "when": "2024",
-        "title": "Target set: 4,198 to 4,205 feet",
-        "body": "Mineral diversions tied to lake level."
-      },
-      {
-        "when": "2025",
-        "title": "2034 charter signed",
-        "body": "Improved health by the Winter Games; no elevation named."
-      },
-      {
-        "when": "2026",
-        "title": "US Magnesium bought for $30 million",
-        "body": "$60 million land settlement; leasing program created."
-      },
-      {
-        "when": "Oct. 2026",
-        "title": "10,000 acre-feet released",
-        "body": "From Willard Bay to the wetlands for fall migration."
-      }
-    ]
+    "note": "Acre-feet a year. Estimates overlap and can't be added. This list is being expanded as new studies and state proposals are reviewed."
   },
   "stakes": {
     "eyebrow": "The stakes",
@@ -334,7 +322,17 @@
     {
       "label": "Great Salt Lake Strike Team, January 2026",
       "url": "https://d36oiwf74r1rap.cloudfront.net/wp-content/uploads/2026/03/GSL-Summary-Mar2026.pdf",
-      "note": "depletions, modeling, dedicated water"
+      "note": "depletions, modeling, dedicated water, Newfoundland basin"
+    },
+    {
+      "label": "Utah Division of Water Resources, M&I Conservation Study, September 2025",
+      "url": "https://water.utah.gov/wp-content/uploads/2025/09/MI-Water-Conservation-Opportunities-Report-09_02_2025.pdf",
+      "note": "urban metering, tiered rates and lawn replacement estimates"
+    },
+    {
+      "label": "Utah Division of Water Resources, Agricultural Water Optimization Study, April 2026",
+      "url": "https://water.utah.gov/wp-content/uploads/2026/05/GSL-BIP_AgWaterOptimizationReport_FINAL_2026-04-21.pdf",
+      "note": "farm water leasing, sprinkler upgrades and drip irrigation estimates"
     },
     {
       "label": "Great Salt Lake Strategic Plan, January 2024",
@@ -357,5 +355,5 @@
       "note": "salinity and causeway berm"
     }
   ],
-  "method": "River volumes: USGS daily mean flow at the Bear near Corinne, the Weber near Plain City, and the Jordan at 1700 South plus the Surplus Canal. Typical flow is the median for that calendar day since 1949. Open water is measured from the satellite image's near-infrared band and is an estimate. Policy figures were compiled in November 2026."
+  "method": "River volumes: USGS daily mean flow at the Bear near Corinne, the Weber near Plain City, and the Jordan at 1700 South plus the Surplus Canal. Typical flow is the median for that calendar day since 1949. Open water is measured from the satellite image's near-infrared band and is an estimate. Policy figures were updated in December 2026."
 }
